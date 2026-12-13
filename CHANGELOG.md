@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.0.2.1.11 (2026-12-13)
+
+* Fix the Connect button on Odoo 19: the link wizard read get_str on `ir.config_parameter`, a helper that only exists in Odoo 20, so opening the wizard raised AttributeError. Read `get_param` and fall back to the default gateway URL instead.
+
 ## 19.0.2.1.10 (2026-12-10)
 
 * Existing databases: archive the shipped automation rules and switch them to manual sending on upgrade (the noupdate data never picked up the new defaults).

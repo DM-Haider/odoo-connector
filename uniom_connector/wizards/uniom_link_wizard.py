@@ -117,9 +117,12 @@ class UniomLinkWizard(models.TransientModel):
 
     base_url = fields.Char(
         string="Gateway URL",
-        default=lambda self: self.env["ir.config_parameter"].sudo().get_str(
-            "uniom_connector.default_base_url", DEFAULT_BASE_URL
-        ),
+        # Odoo 19's ir.config_parameter has no get_str helper (only
+        # get_param), so read the parameter and fall back explicitly.
+        default=lambda self: self.env["ir.config_parameter"]
+        .sudo()
+        .get_param("uniom_connector.default_base_url")
+        or DEFAULT_BASE_URL,
         required=True,
         readonly=True,
         help="Set once in Settings → Uniom → Gateway URL; every wizard "
